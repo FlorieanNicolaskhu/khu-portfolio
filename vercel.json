@@ -1,0 +1,13 @@
+{
+  "name": "khu-portfolio",
+  "outputDirectory": "vercel-preview",
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/skills", "destination": "/skills/index.html" },
+    { "source": "/projects", "destination": "/projects/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" }
+  ]
+}

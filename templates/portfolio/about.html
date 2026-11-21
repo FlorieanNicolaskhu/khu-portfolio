@@ -1,0 +1,37 @@
+{% extends "portfolio/base.html" %}
+{% block title %}About — Floriean Khu{% endblock %}
+{% block content %}
+<section class="page-intro page-wrap">
+  <p class="eyebrow"><span class="eyebrow-dot"></span> A little about me</p>
+  <h1>Growing through<br><em>every experience.</em></h1>
+  <p class="lead">A student, a curious mind, and always learning something new.</p>
+</section>
+<section class="about-story page-wrap">
+  <div class="story-label"><span class="section-index">02 / My story</span><span class="story-flower" aria-hidden="true">✳</span></div>
+  <div class="story-copy">
+    <p>{{ biography }}</p>
+    <div class="education-card">
+      <span class="education-icon" aria-hidden="true">✳</span>
+      <div><span class="card-kicker">Currently studying</span><h2>BS Computer Science</h2><p>Palawan State University – Rizal Campus</p></div>
+    </div>
+    <div class="location-line"><span aria-hidden="true">⌖</span> Rizal, Palawan <span class="location-divider">·</span> Philippines</div>
+  </div>
+</section>
+<section class="hobbies-section">
+  <div class="page-wrap">
+    <div class="section-heading">
+      <div><p class="eyebrow"><span class="eyebrow-dot"></span> Outside the classroom</p><h2>Little things I <em>love.</em></h2></div>
+      <p>{{ hobbies_intro }}</p>
+    </div>
+    <div class="hobby-grid">
+      {% for hobby in hobbies %}
+      <article class="hobby-card">
+        <span class="hobby-symbol" aria-hidden="true">{{ hobby.symbol }}</span>
+        <h3>{{ hobby.name }}</h3>
+        <p>{{ hobby.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

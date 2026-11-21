@@ -1,0 +1,12 @@
+.azure/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+khu_portfolio/
+portfolio/
+templates/
+manage.py
+requirements.txt
+README.md

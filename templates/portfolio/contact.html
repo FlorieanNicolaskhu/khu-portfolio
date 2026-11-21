@@ -1,0 +1,45 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Contact — Floriean Khu{% endblock %}
+{% block content %}
+<section class="contact-layout page-wrap">
+  <div class="contact-copy">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> Let’s connect</p>
+    <h1>Have something<br>on your <em>mind?</em></h1>
+    <p class="lead">I’d love to hear from you. Leave a note or reach me directly by email.</p>
+    <a class="email-card" href="mailto:florieankhu@gmail.com"><span class="email-icon" aria-hidden="true">✳</span><span><span class="card-kicker">Write me an email</span><strong>florieankhu@gmail.com</strong></span><span class="email-arrow" aria-hidden="true">↗</span></a>
+    <p class="contact-location"><span aria-hidden="true">⌖</span> Rizal, Palawan · Philippines</p>
+  </div>
+  <div class="contact-form-wrap">
+    {% if static_preview %}
+    <div class="preview-notice" role="note">
+      <span class="preview-icon" aria-hidden="true">✳</span>
+      <h2>Visual preview only</h2>
+      <p>This Vercel preview is a static version of the portfolio. Contact form submissions are not available here. For contact, use the email link.</p>
+    </div>
+    {% else %}
+    <form class="contact-form" method="post" action="{% url 'contact' %}">
+      {% csrf_token %}
+      <div class="form-heading"><span class="section-index">A note for Floriean</span><span aria-hidden="true">✳</span></div>
+      {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="field">
+        <label for="{{ form.name.id_for_label }}">Your name</label>
+        {{ form.name }}
+        <p class="field-error" id="name-error" aria-live="polite">{% for error in form.name.errors %}{{ error }}{% endfor %}</p>
+      </div>
+      <div class="field">
+        <label for="{{ form.email.id_for_label }}">Email address</label>
+        {{ form.email }}
+        <p class="field-error" id="email-error" aria-live="polite">{% for error in form.email.errors %}{{ error }}{% endfor %}</p>
+      </div>
+      <div class="field">
+        <label for="{{ form.message.id_for_label }}">Your message</label>
+        {{ form.message }}
+        <p class="field-error" id="message-error" aria-live="polite">{% for error in form.message.errors %}{{ error }}{% endfor %}</p>
+      </div>
+      <button class="button button-dark form-submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
+      <p class="form-footnote">Messages are saved locally with this Django app.</p>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

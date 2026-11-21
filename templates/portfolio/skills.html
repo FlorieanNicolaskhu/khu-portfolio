@@ -1,0 +1,34 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Skills — Floriean Khu{% endblock %}
+{% block content %}
+<section class="page-intro page-wrap">
+  <p class="eyebrow"><span class="eyebrow-dot"></span> Tools I’m learning</p>
+  <h1>A growing set of<br><em>creative tools.</em></h1>
+  <p class="lead">I enjoy exploring digital tools and building my skills one project at a time.</p>
+</section>
+<section class="skills-section page-wrap">
+  <div class="skills-group">
+    <div class="skills-group-heading"><span class="section-index">01 / Development</span><span class="group-mark" aria-hidden="true">{ }</span></div>
+    <div class="skill-grid">
+      {% for skill in development_skills %}
+      <article class="skill-card">
+        <span class="skill-logo" style="--logo-color:{{ skill.color }}"><img src="/static/images/logos/{{ skill.logo }}" alt=""></span>
+        <div><h2>{{ skill.name }}</h2><p>Development</p></div><span class="skill-arrow" aria-hidden="true">↗</span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="skills-group">
+    <div class="skills-group-heading"><span class="section-index">02 / Design &amp; media</span><span class="group-mark" aria-hidden="true">✳</span></div>
+    <div class="skill-grid">
+      {% for skill in design_skills %}
+      <article class="skill-card">
+        <span class="skill-logo" style="--logo-color:{{ skill.color }}"><img src="/static/images/logos/{{ skill.logo }}" alt=""></span>
+        <div><h2>{{ skill.name }}</h2><p>Design &amp; media</p></div><span class="skill-arrow" aria-hidden="true">↗</span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="skills-note"><span aria-hidden="true">✳</span> Still learning, still curious.</p>
+</section>
+{% endblock %}

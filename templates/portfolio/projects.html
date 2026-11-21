@@ -1,0 +1,27 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}Projects — Floriean Khu{% endblock %}
+{% block content %}
+<section class="page-intro page-wrap projects-intro">
+  <p class="eyebrow"><span class="eyebrow-dot"></span> A project reference</p>
+  <h1>Made with curiosity.<br><em>Shared with care.</em></h1>
+  <p class="lead">A glimpse of a project I’ve worked on.</p>
+</section>
+<section class="project-showcase page-wrap">
+  <div class="project-topline"><span class="section-index">01 / Scholar Hub</span><span class="project-type">Project</span></div>
+  <div class="project-gallery">
+    <figure class="project-shot project-shot-wide">
+      <img src="{% static 'images/scholarhub-homepage.png' %}" alt="Screenshot of the Scholar Hub homepage, captured from the live reference website">
+      <figcaption><span>Scholar Hub</span><span>Homepage</span></figcaption>
+    </figure>
+    <figure class="project-shot project-shot-tall">
+      <img src="{% static 'images/scholarhub-sign-in.png' %}" alt="Screenshot of the Scholar Hub sign-in page, captured from the live reference website">
+      <figcaption><span>Scholar Hub</span><span>Sign in</span></figcaption>
+    </figure>
+  </div>
+  <div class="project-bottom">
+    <div><h2>Scholar Hub</h2><p>See the project at its live reference.</p></div>
+    <a class="button button-dark" href="https://psuscholarhub.netlify.app/" target="_blank" rel="noopener noreferrer">Visit project <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+{% endblock %}
